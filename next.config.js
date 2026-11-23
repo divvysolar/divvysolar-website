@@ -108,6 +108,16 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/residential_solar_3',
+        destination: '/residential-solar-3',
+        permanent: true,
+      },
+      {
+        source: '/residential-solar-resi3',
+        destination: '/residential-solar-3',
+        permanent: true,
+      },
+      {
         source: '/haryana_industrial',
         destination: '/haryana-industrial',
         permanent: true,

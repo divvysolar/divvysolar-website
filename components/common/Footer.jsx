@@ -27,6 +27,7 @@ const Footer = ({ isLandingPage = false, landingSlug }) => {
     }, [pathname]);
 
     const detectedSlug = landingSlug || (
+        pathname?.includes('residential-solar-3') ? 'residential-solar-3' :
         pathname?.includes('residential-solar-2') ? 'residential-solar-2' :
         pathname?.includes('residential-solar-1') ? 'residential-solar-1' :
         pathname?.includes('industrial-solar-epc3new') ? 'industrial-solar-epc3new' :
