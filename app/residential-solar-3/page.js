@@ -132,7 +132,7 @@ const REAL_HOMES = [
         afterBill: '₹420 / mo',
         annualSavings: '₹2,88,000 / yr',
         subsidy: '₹78,000 Credited via DBT',
-        image: '/har1_main.webp',
+        image: '/amritsar.jpeg',
         testimonial: 'Running 4 air conditioners, a water pump, and home office was costing over ₹2.8 lakhs yearly. With Divvy’s top-tier TopCon panels, our payback period is just under 3 years with accelerated tax benefits.',
     },
 ];

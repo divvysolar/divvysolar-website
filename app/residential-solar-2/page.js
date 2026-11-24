@@ -97,7 +97,7 @@ const COMPLETED_HOMES = [
         owner: 'Anjali Sharma',
         location: 'DLF Phase 2, Gurgaon, Haryana',
         capacity: '10 kWp Premium Setup',
-        image: '/har1_main.webp',
+        image: '/amritsar.jpeg',
         billBefore: '₹24,000 / mo',
         billAfter: '₹1,200 / mo (95% Cut)',
         subsidy: '₹78,000 Credited via DBT',
