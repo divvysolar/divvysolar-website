@@ -21,6 +21,33 @@ const BRANDS = [
     { name: 'Jackson', src: '/jackson.png' },
 ];
 
+const WHY_CHOOSE_ITEMS = [
+    {
+        title: 'Lower Electricity Bills',
+        description: 'Reduce your monthly electricity expenses and shield your factory from rising commercial grid tariffs.',
+        image: '/why-choose/img-2.avif',
+        tag: 'Cost Reduction',
+    },
+    {
+        title: 'Save More Every Month',
+        description: 'Spend less on electricity and keep more operating capital for growing your core business.',
+        image: '/why-choose/img-4.avif',
+        tag: 'Capital Efficiency',
+    },
+    {
+        title: 'Hassle-Free Installation',
+        description: 'We oversee the complete project from engineering design to DISCOM net-metering liaison and commissioning.',
+        image: '/why-choose/img-1.jpg',
+        tag: 'Turnkey EPC',
+    },
+    {
+        title: 'Long-Term Benefits',
+        description: 'Enjoy clean self-generated power, 40% accelerated tax depreciation, and 25-year tier-1 module performance.',
+        image: '/why-choose/img-3.jpg',
+        tag: '25-Year Reliability',
+    },
+];
+
 const BENEFITS = [
     {
         icon: '⚡',
@@ -177,7 +204,11 @@ export default function IndustrialSolarEpc3NewPage() {
                             </h1>
 
                             {/* Subtitle */}
-                            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+                            <p className="text-lg sm:text-xl font-bold text-slate-900 leading-snug max-w-xl">
+                                Switch to Solar with Divvy Solar and Start Saving on Electricity Costs.
+                            </p>
+
+                            <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
                                 Displace high commercial grid tariffs (₹{gridTariff.toFixed(2)}/unit) down to an estimated{' '}
                                 <strong className="text-slate-900 font-bold underline decoration-[#FECB00] decoration-4 underline-offset-2">
                                     ₹{solarTariff.toFixed(2)}/unit
@@ -358,42 +389,50 @@ export default function IndustrialSolarEpc3NewPage() {
             </section>
 
             {/* ═══════════════════════════════════════════════════════════════
-                SECTION 2 — 5 CLEAN BENEFITS
+                SECTION 2 — WHY CHOOSE DIVVY SOLAR (4 PILLARS WITH IMAGES)
             ═══════════════════════════════════════════════════════════════ */}
-            <section className="py-14 sm:py-18 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-                <div className="text-center max-w-2xl mx-auto mb-10">
-                    <span className="text-xs font-bold uppercase tracking-wider text-black bg-[#FECB00]/40 px-3 py-1 rounded-full">
-                        Key Industrial Benefits
+            <section id="why-choose" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-16">
+                <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+                    <span className="text-xs font-bold uppercase tracking-wider text-black bg-[#FECB00]/40 px-3 py-1 rounded-full inline-block">
+                        Why Choose Divvy Solar
                     </span>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
-                        Why Factories Choose Divvy Solar EPC
+                    <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">
+                        Engineered for Maximum Industrial ROI &amp; Reliability
                     </h2>
-                    <p className="text-xs sm:text-sm text-slate-600 mt-1.5">
-                        Displace daytime grid tariffs while maintaining structural integrity and zero factory downtime.
+                    <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                        From peak-tariff displacement to turnkey DISCOM approvals, here is why leading manufacturing plants trust Divvy Solar EPC.
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                    {BENEFITS.map((item, idx) => (
+                {/* Compact 4-Column Grid on Desktop */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {WHY_CHOOSE_ITEMS.map((item, idx) => (
                         <div
                             key={idx}
-                            className="rounded-2xl bg-white border border-slate-200 p-5 flex flex-col justify-between hover:border-slate-900 hover:shadow-md transition duration-300"
+                            className="group rounded-2xl bg-white border border-slate-200 hover:border-slate-900 transition-all duration-300 overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-xl"
                         >
-                            <div>
-                                <div className="w-10 h-10 rounded-xl bg-[#FECB00]/25 text-black flex items-center justify-center text-lg mb-3">
-                                    {item.icon}
-                                </div>
-                                <h3 className="text-sm font-bold text-slate-900 leading-snug mb-1.5">
-                                    {item.title}
-                                </h3>
-                                <p className="text-xs text-slate-600 leading-relaxed">
-                                    {item.desc}
-                                </p>
-                            </div>
-                            <div className="mt-4 pt-3 border-t border-slate-100">
-                                <span className="inline-block text-[11px] font-bold text-black bg-slate-100 px-2 py-0.5 rounded">
-                                    {item.metric}
+                            <div className="relative h-36 sm:h-40 w-full overflow-hidden bg-slate-900 shrink-0">
+                                <Image
+                                    src={item.image}
+                                    alt={item.title}
+                                    fill
+                                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent" />
+                                <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-black/75 backdrop-blur-md text-[#FECB00] border border-white/20">
+                                    {item.tag}
                                 </span>
+                            </div>
+                            <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-1.5 group-hover:text-amber-600 transition-colors leading-snug">
+                                        {item.title}
+                                    </h3>
+                                    <p className="text-xs text-slate-600 leading-relaxed">
+                                        {item.description}
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     ))}

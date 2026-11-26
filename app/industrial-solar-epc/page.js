@@ -18,6 +18,33 @@ const GG = {
     body:    { fontFamily: "var(--font-inter, 'Inter', sans-serif)" },
 };
 
+const WHY_CHOOSE_ITEMS = [
+    {
+        title: 'Lower Electricity Bills',
+        description: 'Reduce your monthly electricity expenses and shield your factory from rising commercial grid tariffs.',
+        image: '/why-choose/img-2.avif',
+        tag: 'Cost Reduction',
+    },
+    {
+        title: 'Save More Every Month',
+        description: 'Spend less on electricity and keep more operating capital for growing your core business.',
+        image: '/why-choose/img-4.avif',
+        tag: 'Capital Efficiency',
+    },
+    {
+        title: 'Hassle-Free Installation',
+        description: 'We oversee the complete project from engineering design to DISCOM net-metering liaison and commissioning.',
+        image: '/why-choose/img-1.jpg',
+        tag: 'Turnkey EPC',
+    },
+    {
+        title: 'Long-Term Benefits',
+        description: 'Enjoy clean self-generated power, 40% accelerated tax depreciation, and 25-year tier-1 module performance.',
+        image: '/why-choose/img-3.jpg',
+        tag: '25-Year Reliability',
+    },
+];
+
 export default function IndustrialSolarLandingPage() {
     const router = useRouter();
 
@@ -453,7 +480,69 @@ export default function IndustrialSolarLandingPage() {
             </section>
 
             {/* ═══════════════════════════════════════════════════════════════
-                SECTION 2 — COMMISSIONED PLANTS
+                SECTION 2 — WHY CHOOSE DIVVY SOLAR (4 PILLARS WITH IMAGES)
+            ═══════════════════════════════════════════════════════════════ */}
+            <section id="why-choose" className="py-12 sm:py-16 bg-[#030919] text-white relative overflow-hidden border-t border-white/10 scroll-mt-16">
+                {/* Subtle Ambient Radial Glows */}
+                <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-blue-600/10 rounded-full blur-[80px] pointer-events-none" />
+                <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-[#FFC400]/5 rounded-full blur-[100px] pointer-events-none" />
+
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+                        <span style={{
+                            fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.14em',
+                            textTransform: 'uppercase', color: '#FFC400',
+                            background: 'rgba(255, 196, 0, 0.08)', padding: '5px 12px', borderRadius: 20,
+                            border: '1px solid rgba(255, 196, 0, 0.25)', display: 'inline-block', marginBottom: 10,
+                        }}>
+                            Why Choose Divvy Solar
+                        </span>
+                        <h2 style={{ ...GG.heading, fontWeight: 800, fontSize: 'clamp(1.5rem, 2.6vw, 2.1rem)', color: '#FFFFFF', letterSpacing: '-0.025em', lineHeight: 1.18 }}>
+                            Engineered for Maximum Industrial ROI &amp; Reliability
+                        </h2>
+                        <p style={{ fontSize: '0.85rem', color: '#94a3b8', marginTop: 6, lineHeight: 1.5 }}>
+                            From peak-tariff displacement to turnkey DISCOM approvals, here is why leading manufacturing plants trust Divvy Solar EPC.
+                        </p>
+                    </div>
+
+                    {/* Compact 4-Column Grid on Desktop */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        {WHY_CHOOSE_ITEMS.map((item, idx) => (
+                            <div
+                                key={idx}
+                                className="group rounded-2xl bg-[#071A3E]/90 border border-white/10 hover:border-[#FFC400]/50 transition-all duration-300 overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-950/40"
+                            >
+                                <div className="relative h-36 sm:h-40 w-full overflow-hidden bg-slate-900 shrink-0">
+                                    <Image
+                                        src={item.image}
+                                        alt={item.title}
+                                        fill
+                                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-[#071A3E] via-transparent to-transparent opacity-80" />
+                                    <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-black/60 backdrop-blur-md text-[#FFC400] border border-white/15">
+                                        {item.tag}
+                                    </span>
+                                </div>
+                                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <h3 style={GG.heading} className="text-sm sm:text-base font-bold text-white mb-1.5 group-hover:text-[#FFC400] transition-colors leading-snug">
+                                            {item.title}
+                                        </h3>
+                                        <p className="text-xs text-slate-300 leading-relaxed">
+                                            {item.description}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ═══════════════════════════════════════════════════════════════
+                SECTION 3 — COMMISSIONED PLANTS
             ═══════════════════════════════════════════════════════════════ */}
             <section id="commissioned-plants" className="py-14 sm:py-20 bg-white border-t border-slate-100 scroll-mt-16">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

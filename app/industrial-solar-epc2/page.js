@@ -41,6 +41,33 @@ const BILL_TIERS = [
     },
 ];
 
+const WHY_CHOOSE_ITEMS = [
+    {
+        title: 'Lower Electricity Bills',
+        description: 'Reduce your monthly electricity expenses and shield your factory from rising commercial grid tariffs.',
+        image: '/why-choose/img-2.avif',
+        tag: 'Cost Reduction',
+    },
+    {
+        title: 'Save More Every Month',
+        description: 'Spend less on electricity and keep more operating capital for growing your core business.',
+        image: '/why-choose/img-4.avif',
+        tag: 'Capital Efficiency',
+    },
+    {
+        title: 'Hassle-Free Installation',
+        description: 'We oversee the complete project from engineering design to DISCOM net-metering liaison and commissioning.',
+        image: '/why-choose/img-1.jpg',
+        tag: 'Turnkey EPC',
+    },
+    {
+        title: 'Long-Term Benefits',
+        description: 'Enjoy clean self-generated power, 40% accelerated tax depreciation, and 25-year tier-1 module performance.',
+        image: '/why-choose/img-3.jpg',
+        tag: '25-Year Reliability',
+    },
+];
+
 const ENGINEERING_STEPS = [
     {
         code: '01',
@@ -207,16 +234,25 @@ export default function IndustrialSolarEpc2Page() {
                         {/* LEFT / CENTER (7 COLS) — Editorial Headline + Visual Bento + Interactive Bill Picker */}
                         <div className="lg:col-span-7 flex flex-col justify-between gap-6">
                             <div className="space-y-4">
+                                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-stone-200 text-xs sm:text-sm font-medium">
+                                    <span className="w-2 h-2 rounded-full bg-[#F4C400] animate-pulse" />
+                                    <span>Trusted by 2,000+ clients across Haryana and Punjab for reliable industrial solar solutions.</span>
+                                </div>
+
                                 <h1
-                                    style={{ ...FONTS.heading, fontSize: 'clamp(1.95rem, 3.6vw, 3.05rem)', lineHeight: 1.12, letterSpacing: '-0.025em' }}
+                                    style={{ ...FONTS.heading, fontSize: 'clamp(2rem, 3.8vw, 3.25rem)', lineHeight: 1.15, letterSpacing: '-0.025em' }}
                                     className="font-bold text-white"
                                 >
-                                    Cut energy costs by{' '}
-                                    <span className="text-[#F4C400]">up to 70%</span>{' '}
-                                    with custom solar solutions for factories and warehouses.
+                                    Power Your Industry.{' '}
+                                    <span className="text-[#F4C400]">Reduce Your Bills.</span>{' '}
+                                    Grow Your Profits.
                                 </h1>
 
-                                <p className="text-stone-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+                                <p className="text-stone-200 text-base sm:text-lg leading-relaxed max-w-2xl font-semibold">
+                                    Switch to Solar with Divvy Solar and Start Saving on Electricity Costs.
+                                </p>
+
+                                <p className="text-stone-300 text-xs sm:text-sm leading-relaxed max-w-2xl">
                                     Turnkey rooftop &amp; ground-mount EPC engineered at{' '}
                                     <span className="text-white font-semibold">₹{solarTariff.toFixed(2)}/unit*</span> with{' '}
                                     <span className="text-white font-semibold">40% accelerated depreciation</span>,
@@ -448,7 +484,62 @@ export default function IndustrialSolarEpc2Page() {
             </section>
 
             {/* ═══════════════════════════════════════════════════════════════
-                SECTION 2 — ARCHITECTURAL ENGINEERING LEDGER (4-STEP INTERACTIVE RAIL)
+                SECTION 2 — WHY CHOOSE DIVVY SOLAR (4 PILLARS WITH IMAGES)
+            ═══════════════════════════════════════════════════════════════ */}
+            <section id="why-choose" className="py-12 sm:py-16 bg-[#13190E] text-white border-b border-[#2D3B1E] relative overflow-hidden scroll-mt-16">
+                <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-[#F4C400]/5 rounded-full blur-[90px] pointer-events-none" />
+                <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-[#3D4F29]/20 rounded-full blur-[100px] pointer-events-none" />
+
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+                        <span style={FONTS.heading} className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#F4C400] bg-[#F4C400]/10 border border-[#F4C400]/25 px-3 py-1 rounded-full inline-block mb-2.5">
+                            Why Choose Divvy Solar
+                        </span>
+                        <h2 style={FONTS.heading} className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                            Engineered for Maximum Industrial ROI &amp; Reliability
+                        </h2>
+                        <p className="text-xs sm:text-sm text-stone-300 mt-2 leading-relaxed">
+                            From peak-tariff displacement to turnkey DISCOM approvals, here is why leading manufacturing plants trust Divvy Solar EPC.
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        {WHY_CHOOSE_ITEMS.map((item, idx) => (
+                            <div
+                                key={idx}
+                                className="group rounded-2xl bg-[#1A2213] border border-[#3D4F29]/70 hover:border-[#F4C400]/50 transition-all duration-300 overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40"
+                            >
+                                <div className="relative h-36 sm:h-40 w-full overflow-hidden bg-stone-900 shrink-0">
+                                    <Image
+                                        src={item.image}
+                                        alt={item.title}
+                                        fill
+                                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-[#1A2213] via-transparent to-transparent opacity-85" />
+                                    <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-black/70 backdrop-blur-md text-[#F4C400] border border-white/10">
+                                        {item.tag}
+                                    </span>
+                                </div>
+                                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <h3 style={FONTS.heading} className="text-sm sm:text-base font-bold text-white mb-1.5 group-hover:text-[#F4C400] transition-colors leading-snug">
+                                            {item.title}
+                                        </h3>
+                                        <p className="text-xs text-stone-300 leading-relaxed">
+                                            {item.description}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ═══════════════════════════════════════════════════════════════
+                SECTION 3 — ARCHITECTURAL ENGINEERING LEDGER (4-STEP INTERACTIVE RAIL)
             ═══════════════════════════════════════════════════════════════ */}
             <section className="bg-white border-b border-stone-200 py-12 sm:py-16">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

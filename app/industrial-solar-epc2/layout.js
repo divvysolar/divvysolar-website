@@ -1,6 +1,6 @@
 export const metadata = {
-    title: 'Industrial Rooftop Solar EPC | Cut Factory Power Cost to ₹3.50/Unit | Divvy Solar',
-    description: 'Turnkey industrial rooftop solar EPC for factories with 40% accelerated depreciation, non-penetrating roof mounting, and DG-PV synchronisation across North India.',
+    title: 'Power Your Industry. Reduce Your Bills. Grow Your Profits | Divvy Solar',
+    description: 'Trusted by 2,000+ clients across Haryana and Punjab for reliable industrial solar solutions. Switch to solar with Divvy Solar and start saving on factory electricity costs.',
     robots: {
         index: false,
         follow: false,
