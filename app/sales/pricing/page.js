@@ -449,6 +449,7 @@ export default function PricingCalculatorPage() {
 
   const [incNuts, setIncNuts] = useState(false);
   const [hideItemizedPricing, setHideItemizedPricing] = useState(false);
+  const [includeSubsidyNote, setIncludeSubsidyNote] = useState(true);
 
   const [discom, setDiscom] = useState(false);
   const [discomType, setDiscomType] = useState("");
@@ -571,6 +572,7 @@ export default function PricingCalculatorPage() {
           if (s.incTrans !== undefined) setIncTrans(!!s.incTrans);
           if (s.incNuts !== undefined) setIncNuts(!!s.incNuts);
           if (s.hideItemizedPricing !== undefined) setHideItemizedPricing(!!s.hideItemizedPricing);
+          if (s.includeSubsidyNote !== undefined) setIncludeSubsidyNote(!!s.includeSubsidyNote);
         }
       } catch (err) {
         console.error("Failed to load quotation for edit:", err);
@@ -1021,6 +1023,17 @@ export default function PricingCalculatorPage() {
     const grandTotal = baseTotal + gst;
     const perWp = wp > 0 ? grandTotal / wp : 0;
 
+    // PM Surya Ghar Subsidy (Informational Note Only for Residential — never deducted from actual billing grandTotal)
+    const getSubsidySlab = (kwVal) => {
+      const k = Number(kwVal) || 0;
+      if (k < 1) return 0;
+      if (k >= 3) return 78000;
+      if (k <= 2) return Math.round(k * 30000);
+      return Math.round(60000 + (k - 2) * 18000);
+    };
+    const subsidyAmount = (projectCategory === "residential" && includeSubsidyNote) ? getSubsidySlab(plantKW) : 0;
+    const netEffectiveCost = subsidyAmount > 0 ? Math.max(0, grandTotal - subsidyAmount) : grandTotal;
+
     // Payment Milestones (Salesperson customizable per proposal)
     const advP = advancePercent !== "" ? Number(advancePercent) : (fin.advancePaymentPercent ?? 10);
     const dispP = dispatchPercent !== "" ? Number(dispatchPercent) : (fin.dispatchPaymentPercent ?? 85);
@@ -1035,6 +1048,7 @@ export default function PricingCalculatorPage() {
       discomCost, installCost, mc4Cost, installRate,
       rawHardwareCost, marginAmount, markedUpBase, effectiveDiscountPercent, discountAmount,
       baseTotal, gstRate, gstPercent, gst, grandTotal, perWp, effectiveKW: plantKW,
+      subsidyAmount, netEffectiveCost,
       advancePercent: advP, dispatchPercent: dispP, handoverPercent: handP, advanceAmount, dispatchAmount, handoverAmount,
       maxDiscountPercent, isIndustrial, appliedProfitMarginPercent: profitMarginPercent, appliedMaxDiscountPercent: maxDiscountPercent,
       pitsCount, pitsCost, pitRate, earthingWireCost, earthingWireRate, earthingWireMeters,
@@ -1337,6 +1351,19 @@ export default function PricingCalculatorPage() {
 
       const activeOffice = DIVVY_BRANCH_OFFICES[issuingBranch] || DIVVY_BRANCH_OFFICES.gurgaon;
 
+      const subsidyNoteHtml = (projectCategory === "residential" && includeSubsidyNote && calc.subsidyAmount > 0) ? `
+        <div style="margin:6px 0 10px;padding:7px 10px;border:1.5px solid #16a34a;background:#f0fdf4;border-radius:6px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:8.5px;color:#166534;font-weight:800;margin-bottom:3px;">
+            <span>NOTE: PM SURYA GHAR GOVT. SUBSIDY BENEFIT (INFORMATIONAL ONLY)</span>
+            <span>Est. Net Effective Cost After Subsidy: ${fmtINR(calc.netEffectiveCost)}</span>
+          </div>
+          <div style="font-size:7.8px;color:#1e293b;line-height:1.4;">
+            Under PM Surya Ghar Muft Bijli Yojana, eligible residential consumers receive approx. <strong>${fmtINR(calc.subsidyAmount)}</strong> subsidy directly via DBT into their bank account post-commissioning. After adjusting this subsidy, the <strong>effective net cost to customer is ${fmtINR(calc.netEffectiveCost)}</strong>.<br/>
+            <span style="color:#475569;font-style:italic;">*Actual quotation &amp; invoice billing value payable to Divvy Solar remains <strong>${fmtINR(calc.grandTotal)}</strong> (incl. GST). Govt. subsidy is credited separately after net-metering.</span>
+          </div>
+        </div>
+      ` : '';
+
       const mainTableHtml = !hideItemizedPricing ? `
         <table>
           <thead>
@@ -1361,6 +1388,7 @@ export default function PricingCalculatorPage() {
             <p class="totals-note">Average cost per watt: &#8377;${calc.perWp.toFixed(2)}/Wp (incl. GST)</p>
           </div>
         </div>
+        ${subsidyNoteHtml}
       ` : `
         <table>
           <thead>
@@ -1401,6 +1429,7 @@ export default function PricingCalculatorPage() {
         <div style="background:#fefcf0;border:1px solid #eab308;padding:5px 10px;border-radius:4px;margin-bottom:10px;font-size:8.5px;font-weight:800;color:#1e3a8a;text-align:center;letter-spacing:0.3px">
           (${inWords(Math.round(calc.grandTotal)).toUpperCase()} ONLY INCLUSIVE GST)
         </div>
+        ${subsidyNoteHtml}
       `;
 
       const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>${css}</style></head><body>
@@ -1600,6 +1629,7 @@ export default function PricingCalculatorPage() {
         incTrans: !!incTrans,
         incNuts: !!incNuts,
         hideItemizedPricing: !!hideItemizedPricing,
+        includeSubsidyNote: !!includeSubsidyNote,
         moduleWarranty: moduleWarranty || '25 Years',
         inverterWarranty: inverterWarranty || '5 Years',
         batteryWarranty: batteryWarranty || '5 Years',
@@ -2771,7 +2801,7 @@ export default function PricingCalculatorPage() {
                 </div>
 
                 {/* Turnkey Format / Hide Itemized Pricing Toggle */}
-                <div className="pt-3 mt-3 border-t border-white/10 bg-amber-500/10 -mx-4 -mb-4 p-4 rounded-b-xl border-amber-500/20">
+                <div className={`pt-3 mt-3 border-t border-white/10 bg-amber-500/10 -mx-4 p-4 border-amber-500/20 ${projectCategory === "residential" ? "" : "-mb-4 rounded-b-xl"}`}>
                   <Chk
                     label="Hide Itemized Pricing on Proposal (Turnkey Lump-Sum Format / Single PO Summary)"
                     id="hide-itemized-pricing"
@@ -2782,6 +2812,20 @@ export default function PricingCalculatorPage() {
                     When checked, individual component prices are completely hidden in the PDF proposal. A technical BOM with specifications and a single turnkey purchase order summary with taxable value, GST, and total amount in words will be printed.
                   </p>
                 </div>
+
+                {projectCategory === "residential" && (
+                  <div className="pt-3 border-t border-white/10 bg-emerald-500/10 -mx-4 -mb-4 p-4 rounded-b-xl border-emerald-500/20">
+                    <Chk
+                      label="Show PM Surya Ghar Subsidy Note (Effective Cost After DBT Subsidy)"
+                      id="include-subsidy-note"
+                      checked={includeSubsidyNote}
+                      onChange={setIncludeSubsidyNote}
+                    />
+                    <p className="text-[11px] text-emerald-300/80 ml-8 mt-1">
+                      Actual quotation &amp; billing price stays unchanged. Prints a clear note showing PM Surya Ghar DBT subsidy (₹30,000 for 1kW, ₹60,000 for 2kW, ₹78,000 for 3kW+) and estimated effective net cost to customer.
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -3040,6 +3084,22 @@ export default function PricingCalculatorPage() {
                   </div>
                   <div className="flex justify-between text-xs pt-1"><span className="text-white/50">System Size</span><span className="text-white/80 font-bold">{effectiveSystemKW || 0} kWp</span></div>
                   <div className="flex justify-between text-xs"><span className="text-white/50">Cost per Watt</span><span className="text-white/80 font-bold">₹{(calc.perWp || 0).toFixed(2)}/Wp</span></div>
+
+                  {projectCategory === "residential" && includeSubsidyNote && calc.subsidyAmount > 0 && (
+                    <div className="mt-2.5 p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 space-y-1 text-xs">
+                      <div className="flex justify-between text-emerald-300 font-semibold">
+                        <span>Govt. Subsidy (In Note Only)</span>
+                        <span>- {formatINR(calc.subsidyAmount)}</span>
+                      </div>
+                      <div className="flex justify-between text-emerald-200 font-bold">
+                        <span>Net Cost After Subsidy</span>
+                        <span>{formatINR(calc.netEffectiveCost)}</span>
+                      </div>
+                      <p className="text-[10px] text-white/45 leading-tight">
+                        *Not deducted from billing Total Quotation ({formatINR(calc.grandTotal)}).
+                      </p>
+                    </div>
+                  )}
                 </div>
 
                 {/* PDF & Print Buttons */}
@@ -3547,6 +3607,21 @@ export default function PricingCalculatorPage() {
                   </div>
                 </div>
               </div>
+
+              {projectCategory === "residential" && includeSubsidyNote && calc.subsidyAmount > 0 && (
+                <div className="mb-6 p-3 rounded-lg border-2 border-emerald-600 bg-emerald-50 avoid-break">
+                  <div className="flex flex-wrap justify-between items-center gap-2 text-[11px] font-extrabold text-emerald-800 mb-1">
+                    <span>NOTE: PM SURYA GHAR GOVT. SUBSIDY BENEFIT (INFORMATIONAL ONLY)</span>
+                    <span>Est. Net Effective Cost After Subsidy: {formatINR(calc.netEffectiveCost)}</span>
+                  </div>
+                  <p className="text-[10px] text-slate-800 leading-relaxed">
+                    Under PM Surya Ghar Muft Bijli Yojana, eligible residential consumers receive approx. <strong>{formatINR(calc.subsidyAmount)}</strong> subsidy directly via DBT into their bank account post-commissioning. After adjusting this subsidy, the <strong>effective net cost to customer is {formatINR(calc.netEffectiveCost)}</strong>.
+                  </p>
+                  <p className="text-[9px] text-slate-600 italic mt-0.5">
+                    *Actual quotation &amp; invoice billing value payable to Divvy Solar remains <strong>{formatINR(calc.grandTotal)}</strong> (incl. GST). Govt. subsidy is credited separately after net-metering.
+                  </p>
+                </div>
+              )}
             </>
           ) : (
             <>
@@ -3823,6 +3898,21 @@ export default function PricingCalculatorPage() {
               <div className="bg-[#fefcf0] border-2 border-[#eab308] p-2.5 rounded-lg mb-6 text-center text-xs font-bold text-[#1e3a8a] uppercase tracking-wide avoid-break">
                 ({inWords(Math.round(calc.grandTotal)).toUpperCase()} ONLY INCLUSIVE GST)
               </div>
+
+              {projectCategory === "residential" && includeSubsidyNote && calc.subsidyAmount > 0 && (
+                <div className="mb-6 p-3 rounded-lg border-2 border-emerald-600 bg-emerald-50 avoid-break">
+                  <div className="flex flex-wrap justify-between items-center gap-2 text-[11px] font-extrabold text-emerald-800 mb-1">
+                    <span>NOTE: PM SURYA GHAR GOVT. SUBSIDY BENEFIT (INFORMATIONAL ONLY)</span>
+                    <span>Est. Net Effective Cost After Subsidy: {formatINR(calc.netEffectiveCost)}</span>
+                  </div>
+                  <p className="text-[10px] text-slate-800 leading-relaxed">
+                    Under PM Surya Ghar Muft Bijli Yojana, eligible residential consumers receive approx. <strong>{formatINR(calc.subsidyAmount)}</strong> subsidy directly via DBT into their bank account post-commissioning. After adjusting this subsidy, the <strong>effective net cost to customer is {formatINR(calc.netEffectiveCost)}</strong>.
+                  </p>
+                  <p className="text-[9px] text-slate-600 italic mt-0.5">
+                    *Actual quotation &amp; invoice billing value payable to Divvy Solar remains <strong>{formatINR(calc.grandTotal)}</strong> (incl. GST). Govt. subsidy is credited separately after net-metering.
+                  </p>
+                </div>
+              )}
             </>
           )}
 

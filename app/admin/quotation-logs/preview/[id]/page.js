@@ -219,6 +219,7 @@ export default async function QuotationPreviewPage({ params }) {
         incMon = false,
         incTrans = false,
         hideItemizedPricing = false,
+        includeSubsidyNote = false,
         advancePercent: stateAdvP,
         dispatchPercent: stateDispP,
         handoverPercent: stateHandP,
@@ -232,6 +233,12 @@ export default async function QuotationPreviewPage({ params }) {
     const advAmt = calc?.advanceAmount || (calc?.grandTotal ? calc.grandTotal * (advP / 100) : 0);
     const dispAmt = calc?.dispatchAmount || (calc?.grandTotal ? calc.grandTotal * (dispP / 100) : 0);
     const handAmt = calc?.handoverAmount || (calc?.grandTotal ? calc.grandTotal * (handP / 100) : 0);
+
+    const effectiveGrandTotal = calc?.grandTotal || log.grandTotal || 0;
+    const subsidyAmount = (projectCategory === 'residential' && (includeSubsidyNote || Number(calc?.subsidyAmount) > 0))
+        ? (Number(calc?.subsidyAmount) || (systemKW >= 3 ? 78000 : systemKW >= 1 ? Math.round(systemKW <= 2 ? systemKW * 30000 : 60000 + (systemKW - 2) * 18000) : 0))
+        : 0;
+    const netEffectiveCost = subsidyAmount > 0 ? Math.max(0, effectiveGrandTotal - subsidyAmount) : effectiveGrandTotal;
 
     const projectTypeLabel = projectCategory === "residential" 
         ? "RESIDENTIAL SOLAR PROPOSAL" 
@@ -720,6 +727,19 @@ export default async function QuotationPreviewPage({ params }) {
                             <p className="totals-note">Average cost per watt: ₹{calc?.perWp ? calc.perWp.toFixed(2) : ((log.grandTotal || 0) / ((systemKW || 1) * 1000)).toFixed(2)}/Wp (incl. GST)</p>
                         </div>
                     </div>
+
+                    {subsidyAmount > 0 && (
+                        <div style={{ margin: '0 0 16px', padding: '9px 12px', border: '1.5px solid #16a34a', background: '#f0fdf4', borderRadius: '6px' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '9.5px', color: '#166534', fontWeight: 800, marginBottom: '4px' }}>
+                                <span>NOTE: PM SURYA GHAR GOVT. SUBSIDY BENEFIT (INFORMATIONAL ONLY)</span>
+                                <span>Est. Net Effective Cost After Subsidy: {formatINR(netEffectiveCost)}</span>
+                            </div>
+                            <div style={{ fontSize: '8.5px', color: '#1e293b', lineHeight: 1.45 }}>
+                                Under PM Surya Ghar Muft Bijli Yojana, eligible residential consumers receive approx. <strong>{formatINR(subsidyAmount)}</strong> subsidy directly via DBT into their bank account post-commissioning. After adjusting this subsidy, the <strong>effective net cost to customer is {formatINR(netEffectiveCost)}</strong>.<br />
+                                <span style={{ color: '#475569', fontStyle: 'italic' }}>*Actual quotation &amp; invoice billing value payable to Divvy Solar remains <strong>{formatINR(effectiveGrandTotal)}</strong> (incl. GST). Govt. subsidy is credited separately after net-metering.</span>
+                            </div>
+                        </div>
+                    )}
 
                     {/* Milestones & Terms */}
                     <div className="bottom-grid">
